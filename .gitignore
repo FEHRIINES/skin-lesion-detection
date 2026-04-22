@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+venv/
+models/saved_models/*.pth
+uploads/
+frontend/node_modules/

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skin AI</title>
+</head>
+
+<body>
+
+<h2>Skin Lesion Detection</h2>
+
+<input type="file" id="file">
+<button onclick="send()">Analyze</button>
+
+<h3 id="result">Result will appear here</h3>
+
+<script>
+function send() {
+
+    console.log("clicked");
+
+    let fileInput = document.getElementById("file");
+
+    if (fileInput.files.length === 0) {
+        alert("Choisis une image !");
+        return;
+    }
+
+    let file = fileInput.files[0];
+
+    let formData = new FormData();
+    formData.append("file", file);
+
+    fetch("http://127.0.0.1:8000/predict", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerHTML =
+            "Class: " + data.class +
+            "<br>Confidence: " + data.confidence + "%";
+    })
+    .catch(err => {
+        console.log(err);
+        alert("Erreur !");
+    });
+}
+</script>
+</body>
+</html>

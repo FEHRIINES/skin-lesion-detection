@@ -1,0 +1,13 @@
+torch
+torchvision
+flask
+flask-cors
+opencv-python
+Pillow
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+jupyter
